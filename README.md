@@ -181,7 +181,7 @@ Authorization: Bearer <JWT Token>
 
 ## Live Demo
 
-<video src="deployment/project-demo.mp4" width="100%" controls></video>
+[Project Demo](./deployment/project-demo.mp4)
 
 ## Author
 
