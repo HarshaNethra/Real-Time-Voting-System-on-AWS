@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up - Vote App</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1>Create Account</h1>
+
+  <div class="card" id="signUpCard">
+    <label>Email</label>
+    <input type="email" id="email" placeholder="you@example.com" style="width:100%;padding:8px;margin:6px 0 12px;">
+
+    <label>Password</label>
+    <input type="password" id="password" style="width:100%;padding:8px;margin:6px 0 12px;">
+
+    <button id="signUpBtn">Sign up</button>
+    <p class="error" id="signUpError"></p>
+  </div>
+
+  <div class="card" id="confirmCard" style="display:none; margin-top:16px;">
+    <p style="margin-bottom:10px;">Enter the confirmation code emailed to you:</p>
+    <input type="text" id="code" placeholder="Confirmation code" style="width:100%;padding:8px;margin:6px 0 12px;">
+    <button id="confirmBtn">Confirm account</button>
+    <p class="error" id="confirmError"></p>
+    <p class="status" id="confirmStatus"></p>
+  </div>
+
+  <p style="text-align:center; margin-top:14px;">
+    <a class="link" href="login.html">Already have an account? Log in</a>
+  </p>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    let pendingEmail = "";
+
+    document.getElementById("signUpBtn").addEventListener("click", async () => {
+      const errorEl = document.getElementById("signUpError");
+      errorEl.textContent = "";
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!email || !password) {
+        errorEl.textContent = "Email and password are required.";
+        return;
+      }
+
+      try {
+        await Auth.signUp(email, password);
+        pendingEmail = email;
+        document.getElementById("signUpCard").style.display = "none";
+        document.getElementById("confirmCard").style.display = "block";
+      } catch (err) {
+        errorEl.textContent = err.message;
+      }
+    });
+
+    document.getElementById("confirmBtn").addEventListener("click", async () => {
+      const errorEl = document.getElementById("confirmError");
+      const statusEl = document.getElementById("confirmStatus");
+      errorEl.textContent = "";
+
+      const code = document.getElementById("code").value.trim();
+      if (!code) {
+        errorEl.textContent = "Enter the confirmation code.";
+        return;
+      }
+
+      try {
+        await Auth.confirmSignUp(pendingEmail, code);
+        statusEl.textContent = "Account confirmed! Redirecting to login...";
+        setTimeout(() => (window.location.href = "login.html"), 1200);
+      } catch (err) {
+        errorEl.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>

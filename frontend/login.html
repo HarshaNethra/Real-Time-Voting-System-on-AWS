@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login - Vote App</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1>Real-time Voting</h1>
+  <div class="card">
+    <label>Email</label>
+    <input type="email" id="email" placeholder="you@example.com" style="width:100%;padding:8px;margin:6px 0 12px;">
+
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Password" style="width:100%;padding:8px;margin:6px 0 12px;">
+
+    <button id="loginBtn">Log in</button>
+    <p class="error" id="error"></p>
+    <p style="text-align:center; margin-top:14px;">
+      <a class="link" href="signup.html">Need an account? Sign up</a>
+    </p>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    if (Auth.isLoggedIn()) {
+      window.location.href = "vote.html";
+    }
+
+    const errorEl = document.getElementById("error");
+
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      errorEl.textContent = "";
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!email || !password) {
+        errorEl.textContent = "Enter both your email and password.";
+        return;
+      }
+
+      try {
+        await Auth.login(email, password);
+        window.location.href = "vote.html";
+      } catch (err) {
+        errorEl.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>
